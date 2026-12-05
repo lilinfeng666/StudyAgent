@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+instance/
+logs/
+.pytest_cache/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+docs/eval-results.local.json
