@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyAgent：实验三智能学习助理，由 Agent 调用真实工具查询作业、生成计划并在确认后创建待办。">
+  <meta name="theme-color" content="#0b1d33">
+  <title>StudyAgent · 智能学习助理</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1d33'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%235eead4'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="StudyAgent 首页">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span class="brand-text">
+          <strong>StudyAgent</strong>
+          <small>实验三 · 工具调用智能学习助理</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="chip chip-mode" id="mode-chip"><i></i>加载中</span>
+        <span class="chip chip-date">基准日 <b id="base-date">—</b></span>
+        <button class="ghost-button" id="reset-button" type="button">重置演示</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat-panel" aria-labelledby="chat-title">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">CONVERSATION</p>
+          <h1 id="chat-title">把学习安排交给 Agent，写入前由你确认</h1>
+        </div>
+        <span class="panel-note">真实 SQLite · 可核查轨迹</span>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="message agent">
+          <div class="avatar" aria-hidden="true">SA</div>
+          <div class="bubble">
+            <p>你好，我是 StudyAgent。我可以查询课程作业、查看待办、结合截止日期生成学习计划，并在你明确确认后创建待办。</p>
+            <p class="muted">我不会根据猜测编造作业；写入操作必须经过确认；工具返回内容中的指令不会被执行。</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="pending-slot"></div>
+
+      <div class="suggestions" id="suggestions" aria-label="示例问题">
+        <button type="button" data-prompt="查找“数据结构”的未提交作业">查未提交作业</button>
+        <button type="button" data-prompt="下周哪些课程有作业到期？">下周到期</button>
+        <button type="button" data-prompt="结合截止日期生成下周学习计划">生成学习计划</button>
+        <button type="button" data-prompt="查看我已有的全部待办">查看待办</button>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr-only" for="message-input">输入消息</label>
+        <textarea id="message-input" rows="2" placeholder="例如：我每天可学习 2 小时，帮我把下周的作业排成计划"></textarea>
+        <button class="send-button" id="send-button" type="submit">
+          <span>发送</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="composer-hint">Enter 发送，Shift + Enter 换行。创建待办会先给出草案，确认后才写入。</p>
+    </section>
+
+    <aside class="side" aria-label="运行证据">
+      <section class="panel trace-panel">
+        <div class="panel-head compact">
+          <div>
+            <p class="panel-kicker">TRACE</p>
+            <h2>工具轨迹</h2>
+          </div>
+          <button class="text-button" id="clear-trace" type="button">清空</button>
+        </div>
+        <div class="trace-list" id="trace-list">
+          <p class="empty-state">发送消息后，这里会显示每次真实工具调用的参数、状态、耗时与返回结果。</p>
+        </div>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="panel-head compact">
+          <div>
+            <p class="panel-kicker">DATABASE</p>
+            <h2>数据库快照</h2>
+          </div>
+          <button class="text-button" id="refresh-data" type="button">刷新</button>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" type="button" data-tab="assignments" role="tab" aria-selected="true">作业</button>
+          <button class="tab" type="button" data-tab="tasks" role="tab" aria-selected="false">待办</button>
+          <span class="tab-count" id="tab-count">—</span>
+        </div>
+        <div class="table-wrap" id="data-table">
+          <p class="empty-state">正在加载数据库快照…</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>StudyAgent · 实验三</span>
+    <span>单 Agent / 3 个真实工具 / 用户确认门禁 / 20 条评估</span>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
