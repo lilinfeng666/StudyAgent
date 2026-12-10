@@ -107,6 +107,17 @@ python scripts/run_eval.py
 
 详细结果见 [`docs/评估报告.md`](docs/评估报告.md)，实验报告见 [`docs/report.md`](docs/report.md)。
 
+## 软件演示视频
+
+完整演示 5 个交互步骤：查作业 → 查待办 → 制定计划 → 确认门禁 → 成功写入。打开仓库首页即可直接播放：
+
+<video width="100%" controls>
+  <source src="软件演示.mp4" type="video/mp4">
+  你的浏览器不支持 HTML5 视频播放，请下载后本地播放。
+</video>
+
+> 如果无法直接播放，也可以点击仓库根目录的 `软件演示.mp4` 文件 → 点击 **Raw** → 浏览器会自动下载，然后双击本地文件播放。
+
 ## 界面
 
 ![界面总览](docs/assets/ui-overview.png)
